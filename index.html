@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="x5-fullscreen" content="true">
+<meta name="x5-orientation" content="portrait">
+<title>重庆卡航智融汽车贷款计算器</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+<style>
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-color: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+  padding: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding-top: calc(20px + constant(safe-area-inset-top));
+  padding-top: calc(20px + env(safe-area-inset-top));
+  padding-bottom: calc(20px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+.calculator-container {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.header {
+  background: linear-gradient(135deg, #1a6dff 0%, #0d4dc2 100%);
+  color: white;
+  padding: 20px 24px;
+  text-align: center;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.header p {
+  opacity: 0.9;
+  font-size: 14px;
+}
+.input-section {
+  padding: 20px 24px;
+}
+.input-group {
+  margin-bottom: 20px;
+}
+.input-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 15px;
+}
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  color: #1a6dff;
+  font-size: 18px;
+}
+input, select {
+  width: 100%;
+  padding: 14px 14px 14px 46px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  background-color: #f9fafc;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #1a6dff;
+  box-shadow: 0 0 0 3px rgba(26, 109, 255, 0.15);
+}
+.radio-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.radio-option {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  text-align: center;
+}
+.radio-option input {
+  display: none;
+}
+.radio-option label {
+  display: block;
+  padding: 10px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.radio-option input:checked + label {
+  background-color: #1a6dff;
+  color: white;
+  font-weight: 600;
+}
+.button-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+button {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.calculate-btn {
+  background: linear-gradient(135deg, #1a6dff 0%, #0d4dc2 100%);
+  color: white;
+}
+.reset-btn {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+.result-section {
+  padding: 20px 24px;
+  background-color: #f9fafc;
+  border-top: 1px solid #eee;
+}
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.result-item {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0f0f0;
+}
+.result-item h3 {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.result-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a6dff;
+}
+.repayment-plan {
+  margin-top: 24px;
+}
+.repayment-plan h2 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+.plan-table th {
+  background-color: #f8fafc;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+.plan-table td {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.plan-table tr:last-child td {
+  border-bottom: none;
+}
+.month-cell {
+  font-weight: 600;
+  color: #1a6dff;
+}
+.plan-container {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 12px;
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  color: #94a3b8;
+  font-size: 12px;
+  padding: 15px;
+}
+.precision-note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+  padding-left: 46px;
+}
+.example-box {
+  background-color: #f8fafc;
+  border-left: 4px solid #1a6dff;
+  padding: 10px 15px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.example-title {
+  font-weight: 600;
+  color: #1a6dff;
+  margin-bottom: 5px;
+}
+.calculation-detail {
+  background-color: #f8fafc;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+.detail-title {
+  font-weight: 600;
+  color: #1a6dff;
+  margin-bottom: 8px;
+}
+.detail-row {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.detail-label {
+  color: #666;
+}
+.detail-value {
+  font-weight: 600;
+  color: #333;
+}
+ 
+/* 企业微信兼容性补丁 */
+@media (max-width: 600px) {
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+  .header h1 {
+    font-size: 20px;
+  }
+  input, select {
+    padding: 12px 12px 12px 40px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="calculator-container">
+  <div class="header">
+    <h1><i class="fas fa-car"></i> 重庆卡航智融汽车贷款计算器</h1>
+    <p>卡航智融专用版 | 精准计算汽车贷款</p>
+  </div>
+  
+  <div class="input-section">
+    <div class="input-group">
+      <label for="loanAmount"><i class="fas fa-money-bill-wave"></i> 贷款金额(元)</label>
+      <div class="input-wrapper">
+        <i class="fas fa-yen-sign"></i>
+        <input type="number" id="loanAmount" placeholder="请输入贷款金额" value="100000" min="1000" step="1000">
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label for="depositRatio"><i class="fas fa-percentage"></i> 保证金比例</label>
+      <div class="input-wrapper">
+        <i class="fas fa-hand-holding-usd"></i>
+        <select id="depositRatio">
+          <option value="0.8">0.8 (80%)</option>
+          <option value="0.85">0.85 (85%)</option>
+          <option value="0.9" selected>0.9 (90%)</option>
+          <option value="0.95">0.95 (95%)</option>
+          <option value="1">1 (100%)</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label for="loanTerm"><i class="fas fa-calendar-alt"></i> 期限(月)</label>
+      <div class="input-wrapper">
+        <i class="fas fa-clock"></i>
+        <input type="number" id="loanTerm" placeholder="请输入贷款期限" value="24" min="1" max="120" step="1">
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label for="annualRate"><i class="fas fa-chart-line"></i> 年利率(%)</label>
+      <div class="input-wrapper">
+        <i class="fas fa-percent"></i>
+        <input type="number" id="annualRate" placeholder="请输入年利率" value="23.8" min="0.1" max="100" step="0.1">
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-ruler-combined"></i> 精确位选项</label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="precision1" name="precision" value="100" checked>
+          <label for="precision1">个十位小数归零</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="precision2" name="precision" value="1000">
+          <label for="precision2">个十百位小数归零</label>
+        </div>
+      </div>
+      <div class="precision-note">注:精确位选项会将对应位数直接归零</div>
+      <div class="example-box">
+        <div class="example-title">示例说明:</div>
+        <div>贷款金额100,000 ÷ 保证金比例0.9 = 111,111.11111</div>
+        <div>个十百位小数归零后:111,000.00</div>
+      </div>
+    </div>
+    
+    <div class="button-group">
+      <button id="calculateBtn" class="calculate-btn">立即计算</button>
+      <button id="resetBtn" class="reset-btn">重置数据</button>
+    </div>
+  </div>
+  
+  <div class="result-section">
+    <div class="result-grid">
+      <div class="result-item">
+        <h3>融资金额(元)</h3>
+        <div class="result-value" id="financingAmount">0.00</div>
+      </div>
+      <div class="result-item">
+        <h3>月供(元)</h3>
+        <div class="result-value" id="monthlyPayment">0.00</div>
+      </div>
+      <div class="result-item">
+        <h3>保证金(元)</h3>
+        <div class="result-value" id="deposit">0.00</div>
+      </div>
+      <div class="result-item">
+        <h3>实际放款额(元)</h3>
+        <div class="result-value" id="actualLoan">0.00</div>
+      </div>
+      <div class="result-item">
+        <h3>月息(厘)</h3>
+        <div class="result-value" id="monthlyRate">0厘</div>
+      </div>
+      <div class="result-item">
+        <h3>总利息(元)</h3>
+        <div class="result-value" id="totalInterest">0.00</div>
+      </div>
+      <div class="result-item">
+        <h3>总还款额(元)</h3>
+        <div class="result-value" id="totalRepayment">0.00</div>
+      </div>
+    </div> 
+    
+    <div class="calculation-detail" id="calcDetail">
+      <div class="detail-title">计算明细:</div>
+      <div class="detail-row">
+        <span class="detail-label">贷款金额 ÷ 保证金比例:</span>
+        <span class="detail-value" id="detailRawFinancing">0.00</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">精确归零后融资金额:</span>
+        <span class="detail-value" id="detailFinalFinancing">0.00</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">保证金:</span>
+        <span class="detail-value" id="detailDepositCalc">0.00</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">实际放款额:</span>
+        <span class="detail-value" id="detailActualLoanCalc">0.00</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">月息计算(总利息÷融资金额÷期限×1000):</span>
+        <span class="detail-value" id="detailMonthlyRateCalc">0.00</span>
+      </div>
+    </div> 
+    
+    <div class="repayment-plan">
+      <h2><i class="fas fa-table"></i> 还款计划表(等额本息)</h2>
+      <div class="plan-container">
+        <table class="plan-table" id="repaymentTable">
+          <thead>
+            <tr>
+              <th>期数</th>
+              <th>月供(元)</th>
+              <th>本金(元)</th>
+              <th>利息(元)</th>
+              <th>剩余本金(元)</th>
+            </tr>
+          </thead>
+          <tbody id="repaymentBody">
+            <!-- 还款计划数据将通过JavaScript动态生成 -->
+            <tr><td colspan="5" style="text-align:center;padding:20px;">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div> 
+ 
+<div class="footer">
+  <p>© 2023 汽车贷款计算器 | 卡航智融专用版</p>
+</div> 
+ 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 企业微信环境检测 
+  const isWeChatWork = /wxwork/i.test(navigator.userAgent);
+  
+  // 获取DOM元素 
+  const loanAmountInput = document.getElementById('loanAmount');
+  const depositRatioSelect = document.getElementById('depositRatio');
+  const loanTermInput = document.getElementById('loanTerm');
+  const annualRateInput = document.getElementById('annualRate');
+  const precisionRadios = document.querySelectorAll('input[name="precision"]');
+  const calculateBtn = document.getElementById('calculateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  
+  // 结果展示元素 
+  const financingAmountEl = document.getElementById('financingAmount');
+  const monthlyPaymentEl = document.getElementById('monthlyPayment');
+  const depositEl = document.getElementById('deposit');
+  const actualLoanEl = document.getElementById('actualLoan');
+  const monthlyRateEl = document.getElementById('monthlyRate');
+  const totalInterestEl = document.getElementById('totalInterest');
+  const totalRepaymentEl = document.getElementById('totalRepayment');
+  const repaymentBody = document.getElementById('repaymentBody');
+  
+  // 计算明细元素 
+  const detailRawFinancing = document.getElementById('detailRawFinancing');
+  const detailFinalFinancing = document.getElementById('detailFinalFinancing');
+  const detailDepositCalc = document.getElementById('detailDepositCalc');
+  const detailActualLoanCalc = document.getElementById('detailActualLoanCalc');
+  const detailMonthlyRateCalc = document.getElementById('detailMonthlyRateCalc');
+  
+  // 计算函数 
+  function calculateLoan() {
+    const loanAmount = parseFloat(loanAmountInput.value) || 0;
+    const depositRatio = parseFloat(depositRatioSelect.value) || 1;
+    const loanTerm = parseInt(loanTermInput.value) || 0;
+    const annualRate = parseFloat(annualRateInput.value) || 0;
+    
+    let precisionValue = 100;
+    precisionRadios.forEach(radio => {
+      if (radio.checked) {
+        precisionValue = parseInt(radio.value);
+      }
+    });
+    
+    if (loanAmount <= 0 || loanTerm <= 0 || annualRate <= 0 || depositRatio <= 0) {
+      if(isWeChatWork) {
+        // 在企业微信中使用更友好的提示方式 
+        showToast('请输入有效的贷款参数');
+      } else {
+        alert('请输入有效的贷款参数');
+      }
+      return;
+    }
+    
+    // 计算原始融资金额 
+    const rawFinancingAmount = loanAmount / depositRatio;
+    detailRawFinancing.textContent = rawFinancingAmount.toFixed(2);
+    
+    // 根据精度归零处理 
+    let financingAmount = Math.floor(rawFinancingAmount / precisionValue) * precisionValue;
+    financingAmount = Math.round(financingAmount * 100) / 100;
+    detailFinalFinancing.textContent = financingAmount.toFixed(2);
+    
+    // 计算保证金和实际放款额 
+    const deposit = financingAmount - loanAmount;
+    const actualLoan = financingAmount - deposit;
+    detailDepositCalc.textContent = deposit.toFixed(2);
+    detailActualLoanCalc.textContent = actualLoan.toFixed(2);
+    
+    // 计算月供 
+    const monthlyRateDecimal = annualRate / 100 / 12;
+    let monthlyPayment = 0;
+    let totalInterest = 0;
+    
+    if (monthlyRateDecimal > 0) {
+      const factor = Math.pow(1 + monthlyRateDecimal, loanTerm);
+      monthlyPayment = financingAmount * monthlyRateDecimal * factor / (factor - 1);
+      monthlyPayment = Math.round(monthlyPayment * 100) / 100;
+      
+      totalInterest = monthlyPayment * loanTerm - financingAmount;
+    } else {
+      monthlyPayment = financingAmount / loanTerm;
+    }
+    
+    // 计算月息（厘）
+    const monthlyRatePerThousand = totalInterest / financingAmount / loanTerm * 1000;
+    detailMonthlyRateCalc.textContent = monthlyRatePerThousand.toFixed(4);
+    
+    // 更新结果展示 
+    financingAmountEl.textContent = financingAmount.toFixed(2);
+    monthlyPaymentEl.textContent = monthlyPayment.toFixed(2);
+    depositEl.textContent = deposit.toFixed(2);
+    actualLoanEl.textContent = actualLoan.toFixed(2);
+    monthlyRateEl.textContent = monthlyRatePerThousand.toFixed(2) + '厘';
+    totalInterestEl.textContent = totalInterest.toFixed(2);
+    totalRepaymentEl.textContent = (financingAmount + totalInterest).toFixed(2);
+    
+    // 生成还款计划表 
+    generateRepaymentSchedule(financingAmount, monthlyRateDecimal, monthlyPayment, loanTerm);
+  }
+  
+  // 生成还款计划函数 
+  function generateRepaymentSchedule(principal, monthlyRate, monthlyPayment, term) {
+    let remainingPrincipal = principal;
+    let html = '';
+    
+    for (let month = 1; month <= term; month++) {
+      const interestPayment = remainingPrincipal * monthlyRate;
+      const principalPayment = monthlyPayment - interestPayment;
+      remainingPrincipal -= principalPayment;
+      
+      // 最后一期调整 
+      if (month === term) {
+        remainingPrincipal = 0;
+      }
+      
+      html += `<tr>
+        <td class="month-cell">第${month}期</td>
+        <td>${monthlyPayment.toFixed(2)}</td>
+        <td>${principalPayment.toFixed(2)}</td>
+        <td>${interestPayment.toFixed(2)}</td>
+        <td>${Math.max(remainingPrincipal, 0).toFixed(2)}</td>
+      </tr>`;
+    }
+    
+    repaymentBody.innerHTML = html;
+  }
+  
+  // 企业微信专用提示函数 
+  function showToast(message) {
+    if (typeof wx !== 'undefined' && wx.showToast) {
+      wx.showToast({
+        title: message,
+        icon: 'none',
+        duration: 2000 
+      });
+    } else {
+      alert(message);
+    }
+  }
+  
+  // 初始化事件监听 
+  calculateBtn.addEventListener('click', calculateLoan);
+  resetBtn.addEventListener('click', function() {
+    loanAmountInput.value = 100000;
+    depositRatioSelect.value = 0.9;
+    loanTermInput.value = 24;
+    annualRateInput.value = 23.8;
+    document.getElementById('precision1').checked = true;
+    calculateLoan();
+  });
+  
+  // 输入变化时自动计算 
+  loanAmountInput.addEventListener('input', calculateLoan);
+  depositRatioSelect.addEventListener('change', calculateLoan);
+  loanTermInput.addEventListener('input', calculateLoan);
+  annualRateInput.addEventListener('input', calculateLoan);
+  precisionRadios.forEach(radio => {
+    radio.addEventListener('change', calculateLoan);
+  });
+  
+  // 页面加载时执行一次计算 
+  calculateLoan();
+  
+  // 企业微信环境特殊处理 
+  if (isWeChatWork) {
+    document.documentElement.style.setProperty('--safe-area-top', '44px');
+    document.documentElement.style.setProperty('--safe-area-bottom', '34px');
+    
+    // 防止键盘弹起影响布局 
+    const inputs = document.querySelectorAll('input, select');
+    inputs.forEach(input => {
+      input.addEventListener('blur', () => {
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+        }, 100);
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>
